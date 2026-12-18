@@ -11,6 +11,8 @@ The test uses a loopback server and checks HTML, attachments, inline content and
 
 Set ExchangeService.Url explicitly or use domain-based Autodiscover. Active Directory SCP lookup now requires a caller-supplied GetScpUrlsForDomainCallback. Use GetUserPhotoResults.Photo for raw bytes. The AsImage convenience method has been removed.
 
+This fork no longer includes WindowsLiveCredentials or BasicAuthModuleForUTF8. WebCredentials delegates authentication to the .NET HTTP stack. Verify non-ASCII credentials and the authentication schemes enabled on your Exchange server before deployment.
+
 ## Original upstream documentation
 
 # Getting Started with the EWS Managed API

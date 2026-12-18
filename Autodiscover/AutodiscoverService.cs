@@ -74,11 +74,6 @@ namespace Microsoft.Exchange.WebServices.Autodiscover
         private const string AutodiscoverSoapHttpsUrl = "https://{0}/autodiscover/autodiscover.svc";
 
         /// <summary>
-        /// Autodiscover SOAP WS-Security HTTPS Url
-        /// </summary>
-        private const string AutodiscoverSoapWsSecurityHttpsUrl = AutodiscoverSoapHttpsUrl + "/wssecurity";
-
-        /// <summary>
         /// Autodiscover SOAP WS-Security symmetrickey HTTPS Url
         /// </summary>
         private const string AutodiscoverSoapWsSecuritySymmetricKeyHttpsUrl = AutodiscoverSoapHttpsUrl + "/wssecurity/symmetrickey";
@@ -811,7 +806,7 @@ namespace Microsoft.Exchange.WebServices.Autodiscover
         /// <returns>GetUserSettingsResponse</returns>
         internal GetUserSettingsResponse InternalGetLegacyUserSettings(string emailAddress, List<UserSettingName> requestedSettings)
         {
-            // Cannot call legacy Autodiscover service with WindowsLive and other WSSecurity-based credentials
+            // Cannot call legacy Autodiscover service with WS-Security credentials
             if ((this.Credentials != null) && (this.Credentials is WSSecurityBasedCredentials))
             {
                 throw new AutodiscoverLocalException(Strings.WLIDCredentialsCannotBeUsedWithLegacyAutodiscover);
@@ -1216,23 +1211,7 @@ namespace Microsoft.Exchange.WebServices.Autodiscover
                     return false;
                 }
 
-                // If we have WLID credentials, make sure that we have a WS-Security endpoint
-                if (this.Credentials is WindowsLiveCredentials)
-                {
-                    if ((endpoints & AutodiscoverEndpoints.WsSecurity) != AutodiscoverEndpoints.WsSecurity)
-                    {
-                        this.TraceMessage(
-                            TraceFlags.AutodiscoverConfiguration,
-                            string.Format("No Autodiscover WS-Security endpoint is available for host {0}", host));
-
-                        return false;
-                    }
-                    else
-                    {
-                        url = new Uri(string.Format(AutodiscoverSoapWsSecurityHttpsUrl, host));
-                    }
-                }
-                else if (this.Credentials is PartnerTokenCredentials)
+                if (this.Credentials is PartnerTokenCredentials)
                 {
                     if ((endpoints & AutodiscoverEndpoints.WSSecuritySymmetricKey) != AutodiscoverEndpoints.WSSecuritySymmetricKey)
                     {

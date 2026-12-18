@@ -47,7 +47,9 @@ namespace Microsoft.Exchange.WebServices.Data
         /// <param name="uri">The URI.</param>
         internal EwsHttpWebRequest(Uri uri)
         {
+#pragma warning disable SYSLIB0014 // The EWS transport still requires HttpWebRequest.
             this.request = (HttpWebRequest)WebRequest.Create(uri);
+#pragma warning restore SYSLIB0014
         }
 
         #region IEwsHttpWebRequest Members
