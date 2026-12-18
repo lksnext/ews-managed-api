@@ -79,14 +79,11 @@ namespace Microsoft.Exchange.WebServices.Data
         /// <returns>An XML reader to use.</returns>
         private static XmlReader CreateXmlReader(Stream stream)
         {
-            // The ProhibitDtd property is used to indicate whether XmlReader should process DTDs or not. By default, 
-            // it will do so. EWS doesn't use DTD references so we want to turn this off. Also, the XmlResolver property is
-            // set to an instance of XmlUrlResolver by default. We don't want XmlTextReader to try to resolve this DTD reference 
-            // so we disable the XmlResolver as well.
+            // Reject DTDs and disable external resolution for EWS responses.
             XmlReaderSettings settings = new XmlReaderSettings()
             {
                 ConformanceLevel = ConformanceLevel.Auto,
-                ProhibitDtd = true,
+                DtdProcessing = DtdProcessing.Prohibit,
                 IgnoreComments = true,
                 IgnoreProcessingInstructions = true,
                 IgnoreWhitespace = true,

@@ -53,6 +53,7 @@ namespace Microsoft.Exchange.WebServices.Data
         /// </summary>
         /// <param name="info">The <see cref="SerializationInfo"/> that holds the serialized object data about the exception being thrown.</param>
         /// <param name="context">The <see cref="StreamingContext"/> that contains contextual information about the source or destination.</param>
+        [System.Obsolete("Formatter-based serialization is obsolete.", DiagnosticId = "SYSLIB0051")]
         protected XmlDtdException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {

@@ -66,6 +66,7 @@ namespace Microsoft.Exchange.WebServices.Data
 		/// </summary>
 		/// <param name="info">The object that holds the serialized object data.</param>
 		/// <param name="context">The contextual information about the source or destination.</param>
+		[System.Obsolete("Formatter-based serialization is obsolete.", DiagnosticId = "SYSLIB0051")]
 		protected ServiceRequestException(SerializationInfo info, StreamingContext context)
 			: base(info, context)
 	    {

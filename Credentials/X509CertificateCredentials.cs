@@ -128,7 +128,11 @@ namespace Microsoft.Exchange.WebServices.Data
             WSSecurityUtilityIdSignedXml signedXml = new WSSecurityUtilityIdSignedXml(document);
             signedXml.SignedInfo.CanonicalizationMethod = SignedXml.XmlDsigExcC14NTransformUrl;
 
-            signedXml.SigningKey = this.certificate.PrivateKey;
+            using System.Security.Cryptography.AsymmetricAlgorithm signingKey =
+                (System.Security.Cryptography.AsymmetricAlgorithm)this.certificate.GetRSAPrivateKey()
+                ?? this.certificate.GetDSAPrivateKey()
+                ?? throw new System.Security.Cryptography.CryptographicException("An RSA or DSA private key is required.");
+            signedXml.SigningKey = signingKey;
             signedXml.AddReference("/soap:Envelope/soap:Header/wsa:To");
             signedXml.AddReference("/soap:Envelope/soap:Header/wsse:Security/wsu:Timestamp");
 

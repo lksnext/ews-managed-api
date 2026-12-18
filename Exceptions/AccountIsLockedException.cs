@@ -51,6 +51,7 @@
 		/// </summary>
 		/// <param name="info">The object that holds the serialized object data.</param>
 		/// <param name="context">The contextual information about the source or destination.</param>
+		[System.Obsolete("Formatter-based serialization is obsolete.", DiagnosticId = "SYSLIB0051")]
 		protected AccountIsLockedException(SerializationInfo info, StreamingContext context)
 			: base(info, context)
 		{
@@ -61,6 +62,7 @@
 		/// <param name="info">The object that holds the serialized object data. </param>
 		/// <param name="context">The contextual information about the source or destination. </param>
 		/// <exception cref="T:System.ArgumentNullException">The <paramref name="info" /> object is a null reference (Nothing in Visual Basic). </exception>
+		[System.Obsolete("Formatter-based serialization is obsolete.", DiagnosticId = "SYSLIB0051")]
 		public override void GetObjectData(SerializationInfo info, StreamingContext context)
 		{
 			EwsUtilities.Assert(info != null, "AccountIsLockedException.GetObjectData", "info is null");
