@@ -1282,17 +1282,6 @@ namespace Microsoft.Exchange.WebServices.Autodiscover
         }
 
         /// <summary>
-        /// Defaults the get autodiscover service urls for domain.
-        /// </summary>
-        /// <param name="domainName">Name of the domain.</param>
-        /// <returns></returns>
-        private ICollection<string> DefaultGetScpUrlsForDomain(string domainName)
-        {
-            DirectoryHelper helper = new DirectoryHelper(this);
-            return helper.GetAutodiscoverScpUrlsForDomain(domainName);
-        }
-
-        /// <summary>
         /// Gets the list of autodiscover service URLs.
         /// </summary>
         /// <param name="domainName">Domain name.</param>
@@ -1302,10 +1291,10 @@ namespace Microsoft.Exchange.WebServices.Autodiscover
         {
             List<Uri> urls = new List<Uri>();
 
-            if (this.enableScpLookup)
+            // The portable build only uses SCP records supplied by the caller.
+            var callback = this.GetScpUrlsForDomainCallback;
+            if (this.enableScpLookup && callback != null)
             {
-                // Get SCP URLs
-                Func<string, ICollection<string>> callback = this.GetScpUrlsForDomainCallback ?? this.DefaultGetScpUrlsForDomain;
                 ICollection<string> scpUrls = callback(domainName);
                 foreach (string str in scpUrls)
                 {

@@ -27,7 +27,6 @@ namespace Microsoft.Exchange.WebServices.Data
 {
     using System;
     using System.Collections.ObjectModel;
-    using System.Drawing;
     using System.IO;
     using Microsoft.Exchange.WebServices.Data.Enumerations;
 

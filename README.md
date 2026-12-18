@@ -1,3 +1,18 @@
+# EWS Managed API for .NET 10
+
+This fork targets .NET 10 on Linux and Windows. Build and run the local SOAP smoke test with the .NET 10 SDK.
+
+```sh
+dotnet build -c Release
+dotnet run -c Release --project tests/Smoke
+```
+
+The test uses a loopback server and checks HTML, attachments, inline content and SendAndSaveCopy. It requires no Exchange credentials.
+
+Set ExchangeService.Url explicitly or use domain-based Autodiscover. Active Directory SCP lookup now requires a caller-supplied GetScpUrlsForDomainCallback. Use GetUserPhotoResults.Photo for raw bytes. The AsImage convenience method has been removed.
+
+## Original upstream documentation
+
 # Getting Started with the EWS Managed API
 [![Gitter](https://badges.gitter.im/JoinChat.svg)](https://gitter.im/OfficeDev/ews-managed-api?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
@@ -29,9 +44,8 @@ In addition to the getting started links provided, you can find how to topics an
 ## Prerequisites
 
 You need the following to work with the EWS Managed API:
-- A C# compiler to build the DLL files. We recommend Visual Studio 2013.
+- The .NET 10 SDK.
 - A mailbox on Office 365 or an Exchange server that is running Exchange Online or a version of Exchange starting with Exchange Server 2007.
-- A version of the .NET Framework starting with the .NET Framework 3.5.
 
 ## Additional resources
 

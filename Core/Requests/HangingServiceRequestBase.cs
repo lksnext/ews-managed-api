@@ -31,7 +31,6 @@ namespace Microsoft.Exchange.WebServices.Data
     using System.Net;
     using System.Text;
     using System.Threading;
-    using System.Web;
     using System.Xml;
 
     /// <summary>
@@ -242,7 +241,7 @@ namespace Microsoft.Exchange.WebServices.Data
                     this.Disconnect(HangingRequestDisconnectReason.Exception, ex);
                     return;
                 }
-                catch (HttpException ex)
+                catch (System.Net.Http.HttpRequestException ex)
                 {
                     // Stream is closed, so disconnect.
                     this.Disconnect(HangingRequestDisconnectReason.Exception, ex);
